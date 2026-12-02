@@ -1,0 +1,8 @@
+<article>
+  <div class="wrap" style="padding-block:14px"><a href="{{ blog.url }}">{{ blog.title | escape }}</a></div>
+  <section class="pagehead"><span class="eyebrow">{{ article.published_at | date: format: 'abbreviated_date' }}</span><h1>{{ article.title | escape }}</h1></section>
+  {% if article.image %}{{ article.image | image_url: width: 1600 | image_tag: class: 'article-photo', widths: '480, 768, 1200, 1600', sizes: '100vw', fetchpriority: 'high' }}{% endif %}
+  <div class="section article-body rte">{{ article.content }}</div>
+</article>
+<script type="application/ld+json">{{ article | structured_data }}</script>
+{% schema %}{"name":"Article","settings":[]}{% endschema %}

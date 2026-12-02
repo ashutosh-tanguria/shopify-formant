@@ -1,0 +1,33 @@
+<section class="{% if collection.image %}catalog-hero{% else %}pagehead{% endif %}">
+  <div><span class="eyebrow">The FORMANT collection</span><h1>{{ collection.title | escape }}</h1>{{ collection.description }}</div>
+  {% if collection.image %}{{ collection.image | image_url: width: 1440 | image_tag: widths: '480, 768, 1024, 1440', sizes: '(max-width: 720px) 100vw, 50vw', fetchpriority: 'high' }}{% endif %}
+</section>
+<section class="section collection-body">
+  <p>{{ collection.products_count }} objects</p>
+  <details><summary>Filter and sort</summary>
+    <form class="filterbar" method="get">
+      {% for filter in collection.filters %}
+        <fieldset><legend>{{ filter.label | escape }}</legend>
+          {% if filter.type == 'price_range' %}
+            <label>Minimum <input class="field" type="number" name="{{ filter.min_value.param_name }}" min="0" step="any" value="{{ filter.min_value.value | divided_by: 100.0 }}"></label>
+            <label>Maximum <input class="field" type="number" name="{{ filter.max_value.param_name }}" min="0" step="any" value="{{ filter.max_value.value | divided_by: 100.0 }}"></label>
+          {% else %}
+            {% for value in filter.values %}
+              <label><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>{{ value.label | escape }} ({{ value.count }})</label>
+            {% endfor %}
+          {% endif %}
+        </fieldset>
+      {% endfor %}
+      <label for="sort-by">Sort by</label><select name="sort_by" id="sort-by">
+        {% assign sort_by = collection.sort_by | default: collection.default_sort_by %}
+        {% for option in collection.sort_options %}<option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name | escape }}</option>{% endfor %}
+      </select>
+      <button class="btn outline" type="submit">Apply</button><a class="textlink" href="{{ collection.url }}">Clear filters</a>
+    </form>
+  </details>
+  {% paginate collection.products by 24 %}
+    <div class="shelf">{% for product in collection.products %}{% render 'card', product: product %}{% else %}<p class="empty">No objects match the current filters.</p>{% endfor %}</div>
+    {{ paginate | default_pagination }}
+  {% endpaginate %}
+</section>
+{% schema %}{"name":"Collection","settings":[]}{% endschema %}

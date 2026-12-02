@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": ".vercel-static",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "preview/public/index.html"
+    }
+  },
+  "routes": [
+    {
+      "src": "^/(assets/.*|app\\.js|content\\.js|style\\.css)$",
+      "headers": {
+        "Cache-Control": "public, max-age=300",
+        "X-Content-Type-Options": "nosniff",
+        "X-Robots-Tag": "noindex, nofollow"
+      },
+      "continue": true
+    },
+    { "handle": "filesystem" },
+    { "src": "^(/.*)$", "dest": "/api/index?__formant_path=$1" }
+  ]
+}

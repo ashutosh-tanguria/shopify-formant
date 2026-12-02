@@ -1,0 +1,14 @@
+<section class="pagehead"><span class="eyebrow">{{ shop.name | escape }}</span><h1>{{ blog.title | escape }}</h1></section>
+{% paginate blog.articles by 12 %}
+  <section class="section"><div class="environment-grid">
+    {% for article in blog.articles %}
+      <article>
+        <a href="{{ article.url }}">{% if article.image %}{{ article.image | image_url: width: 900 | image_tag: widths: '400, 720, 900', loading: 'lazy' }}{% endif %}<h2>{{ article.title | escape }}</h2></a>
+        <p>{{ article.excerpt_or_content | strip_html | truncatewords: 28 }}</p>
+      </article>
+    {% else %}
+      <p>{{ 'formant.empty_blog' | t }}</p>
+    {% endfor %}
+  </div>{{ paginate | default_pagination }}</section>
+{% endpaginate %}
+{% schema %}{"name":"Journal","settings":[]}{% endschema %}

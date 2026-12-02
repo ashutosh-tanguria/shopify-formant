@@ -1,0 +1,42 @@
+<section class="pagehead">
+  <span class="eyebrow">FORMANT Studio</span><h1>{{ section.settings.heading | escape }}</h1><p>{{ section.settings.copy | escape }}</p>
+</section>
+{% if section.blocks.size > 0 %}
+  <section class="config-grid" data-shop-config data-currency="{{ cart.currency.iso_code | default: shop.currency }}">
+    <div class="config-visual"><div class="config-selected" data-config-preview></div></div>
+    <div class="config-panel">
+      <div class="config-step"><h2>Choose your objects</h2>
+        {% for block in section.blocks %}
+          {% assign object = block.settings.product %}
+          {% if object %}
+            <div class="config-piece" data-config-product {{ block.shopify_attributes }}>
+              <label><input type="checkbox" {% if block.settings.include %}checked{% endif %}> <span>{{ object.title | escape }}</span></label>
+              <label><span class="visually-hidden">{{ object.title | escape }} finish</span><select class="field">
+                {% for variant in object.variants %}
+                  {% assign image = variant.featured_image | default: object.featured_image %}
+                  <option value="{{ variant.id }}" data-product="{{ object.id }}" data-label="{{ object.title | escape }} · {{ variant.title | escape }} · {{ variant.price | money | escape }}" data-price="{{ variant.price }}" data-available="{{ variant.available }}" {% if image %}data-image="{{ image | image_url: width: 650 }}"{% endif %} {% if variant.id == object.selected_or_first_available_variant.id %}selected{% endif %}>{{ variant.title | escape }} · {{ variant.price | money }}{% unless variant.available %} · {{ 'formant.sold_out' | t }}{% endunless %}</option>
+                {% endfor %}
+              </select></label>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div class="config-step">
+        <span class="mono">Configuration total</span><div class="config-total" data-config-total role="status"></div>
+        <button type="button" class="btn" data-config-add disabled>Add configuration to bag</button>
+        <button type="button" class="btn outline" data-copy-config>Copy configuration link</button>
+        <input class="field" data-config-share type="url" aria-label="Shareable configuration URL" readonly hidden>
+        <button type="button" class="btn outline" data-save-config>Save on this device</button>
+        <button type="button" class="btn outline" data-restore-config>Restore saved setup</button>
+        <p role="status" data-config-status></p>
+      </div>
+    </div>
+  </section>
+{% elsif request.design_mode %}
+  <div class="section">Add product blocks in the theme editor.</div>
+{% else %}
+  <div class="section"><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'formant.shop_all' | t }}</a></div>
+{% endif %}
+{% schema %}
+{"name":"FORMANT Studio","settings":[{"type":"text","id":"heading","label":"Heading","default":"Build your setup."},{"type":"textarea","id":"copy","label":"Copy","default":"Choose objects and finishes that fit your space."}],"blocks":[{"type":"object","name":"Object","settings":[{"type":"product","id":"product","label":"Product"},{"type":"checkbox","id":"include","label":"Selected by default","default":false}]}],"max_blocks":12,"presets":[{"name":"FORMANT Studio"}]}
+{% endschema %}

@@ -1,0 +1,26 @@
+{% if section.settings.product != blank %}
+  {% assign speaker = section.settings.product %}
+  {% assign variant = speaker.selected_or_first_available_variant %}
+  {% assign photo = variant.featured_image | default: speaker.featured_image %}
+  <section class="section finish-editorial" data-finish-panel data-available="{{ 'formant.available' | t | escape }}" data-sold-out="{{ 'formant.sold_out' | t | escape }}">
+    <div class="finish-media" data-finish-photo>{% if photo %}{{ photo | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '480, 768, 1200' }}{% endif %}</div>
+    <div class="finish-copy"><span class="eyebrow">{{ speaker.title | escape }}</span><h2>{{ section.settings.heading | escape }}</h2>
+      <p>{{ section.settings.copy | escape }}</p><p class="price-line" data-finish-price>{{ variant.price | money }}</p>
+      {% form 'product', speaker, data-native-add-form: '' %}
+        <label for="finish-{{ section.id }}">Finish</label><select class="field" id="finish-{{ section.id }}" name="id" data-finish-select>
+          {% for option in speaker.variants %}
+            {% assign option_image = option.featured_image | default: speaker.featured_image %}
+            <option value="{{ option.id }}" data-price="{{ option.price | money | escape }}" data-url="{{ option.url }}" data-available="{{ option.available }}" {% if option_image %}data-image="{{ option_image | image_url: width: 1200 }}" data-alt="{{ option_image.alt | default: option.title | escape }}"{% endif %} {% if option == variant %}selected{% endif %}>{{ option.title | escape }}</option>
+          {% endfor %}
+        </select>
+        <p role="status" data-finish-stock>{% if variant.available %}{{ 'formant.available' | t }}{% else %}{{ 'formant.sold_out' | t }}{% endif %}</p>
+        <button type="submit" name="add" class="btn" data-finish-add {% unless variant.available %}disabled{% endunless %}>{{ 'formant.add' | t }}</button>
+        <a class="textlink" data-finish-link href="{{ variant.url }}">View selected finish</a>
+        <p data-product-status role="status"></p>
+      {% endform %}
+    </div>
+  </section>
+{% else %}
+<section class="section finishes-section"><div class="sectionhead"><div><span class="eyebrow">{{ section.settings.kicker | escape }}</span><h2>{{ section.settings.heading | escape }}</h2></div><p>{{ section.settings.copy | escape }}</p></div><div class="finish-grid">{% for block in section.blocks %}<a class="finish-card" href="{{ block.settings.link | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>{% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy' }}{% else %}<img src="{{ block.settings.fallback | asset_url }}" alt="{{ block.settings.title | escape }} finish concept image" width="960" height="960" loading="lazy">{% endif %}<div><span><i style="background:{{ block.settings.swatch }}"></i>{{ block.settings.title | escape }}</span><span>Shop ↗</span></div></a>{% endfor %}</div></section>
+{% endif %}
+{% schema %}{"name":"Finish gallery","max_blocks":6,"settings":[{"type":"product","id":"product","label":"Product with finishes"},{"type":"text","id":"kicker","label":"Kicker","default":"FIELD / 01"},{"type":"text","id":"heading","label":"Heading","default":"Find your finish."},{"type":"textarea","id":"copy","label":"Description","default":"Three expressions of the same design."}],"blocks":[{"type":"finish","name":"Finish","settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"select","id":"fallback","label":"Fallback image","options":[{"value":"speaker-ink.webp","label":"Carbon"},{"value":"speaker-chalk.webp","label":"Mineral"},{"value":"speaker-signal.webp","label":"Signal"}],"default":"speaker-ink.webp"},{"type":"text","id":"title","label":"Finish name","default":"Carbon"},{"type":"color","id":"swatch","label":"Swatch","default":"#27292B"},{"type":"url","id":"link","label":"Product or variant link"}]}],"presets":[{"name":"Finish gallery","blocks":[{"type":"finish"},{"type":"finish"},{"type":"finish"}]}]}{% endschema %}

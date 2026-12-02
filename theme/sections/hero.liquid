@@ -1,0 +1,79 @@
+<section class="campaign" data-native-campaign data-autoplay="{{ section.settings.autoplay }}" aria-label="{{ section.settings.label | escape }}">
+  {% for block in section.blocks %}
+    {% liquid
+      assign campaign_product = block.settings.product
+      assign desktop_image = block.settings.image
+      assign fallback = block.settings.fallback | default: 'campaign-field.webp'
+      assign mobile_fallback = 'field-mobile.webp'
+      case fallback
+        when 'campaign-grid.webp'
+          assign mobile_fallback = 'grid-mobile.webp'
+        when 'campaign-drift.webp'
+          assign mobile_fallback = 'drift-mobile.webp'
+      endcase
+      assign campaign_alt = block.settings.alt | default: campaign_product.title
+      assign destination = block.settings.link | default: campaign_product.url | default: routes.all_products_collection_url
+    %}
+    <div class="native-campaign-scene" data-native-scene {% unless forloop.first %}hidden{% endunless %} {{ block.shopify_attributes }}>
+      <picture class="campaign-frame">
+        {% if block.settings.mobile_image %}
+          <source media="(max-width: 720px)" srcset="{{ block.settings.mobile_image | image_url: width: 768 }}">
+        {% elsif desktop_image == blank %}
+          <source media="(max-width: 720px)" srcset="{{ mobile_fallback | asset_url }}">
+        {% endif %}
+        {% if desktop_image %}
+          {% if forloop.first %}
+            {{ desktop_image | image_url: width: 1920 | image_tag: class: 'campaign-image', widths: '480, 768, 1200, 1600, 1920', sizes: '100vw', preload: true, fetchpriority: 'high', alt: campaign_alt }}
+          {% else %}
+            {{ desktop_image | image_url: width: 1920 | image_tag: class: 'campaign-image', widths: '480, 768, 1200, 1600, 1920', sizes: '100vw', loading: 'lazy', alt: campaign_alt }}
+          {% endif %}
+        {% else %}
+          <img class="campaign-image" src="{{ fallback | asset_url }}" alt="{{ campaign_alt | escape }}" width="1536" height="1024" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+        {% endif %}
+      </picture>
+      <div class="campaign-copy">
+        <div class="campaign-model"><span></span>{{ block.settings.kicker | escape }}</div>
+        <h1><span class="campaign-line"><span>{{ block.settings.line_one | escape }}</span></span><span class="campaign-line"><span>{{ block.settings.line_two | escape }}</span></span></h1>
+        <p>{{ block.settings.copy | escape }}</p>
+        <div class="campaign-actions">
+          <a class="btn" href="{{ destination }}">{{ block.settings.cta | escape }}</a>
+          <a href="{{ routes.all_products_collection_url }}">{{ section.settings.secondary_label | escape }}</a>
+        </div>
+      </div>
+      <span class="matrix-mark" aria-hidden="true">{% for index in (1..25) %}<i></i>{% endfor %}</span>
+    </div>
+  {% endfor %}
+  {% if section.blocks.size > 1 %}
+    <div class="campaign-controls" role="group" aria-label="{{ section.settings.label | escape }}">
+      {% for block in section.blocks %}<button type="button" data-chapter aria-pressed="{{ forloop.first }}"><i class="campaign-meter" aria-hidden="true"></i><span>0{{ forloop.index }}</span>{{ block.settings.control_label | escape }}</button>{% endfor %}
+      <button class="campaign-play" type="button" data-campaign-play data-play="{{ 'formant.play_campaign' | t | escape }}" data-pause="{{ 'formant.pause_campaign' | t | escape }}" hidden>{{ 'formant.pause_campaign' | t }}</button>
+    </div>
+  {% endif %}
+</section>
+<div class="edition-strip"><span>Objects in frequency</span><span>{{ shop.name | escape }}</span><a href="{{ routes.all_products_collection_url }}">{{ section.settings.secondary_label | escape }}</a></div>
+{% schema %}
+{
+  "name": "Campaign",
+  "max_blocks": 5,
+  "settings": [
+    {"type":"checkbox","id":"autoplay","label":"Rotate campaign slides automatically","default":true},
+    {"type":"text","id":"label","label":"Campaign label","default":"FORMANT campaign"},
+    {"type":"text","id":"secondary_label","label":"Collection link label","default":"Shop all objects"}
+  ],
+  "blocks": [{"type":"chapter","name":"Chapter","settings":[
+    {"type":"text","id":"control_label","label":"Chapter tab","default":"Field"},
+    {"type":"text","id":"kicker","label":"Product annotation","default":"Field / 01 · Desktop audio"},
+    {"type":"text","id":"line_one","label":"First headline line","default":"Sound, in"},
+    {"type":"text","id":"line_two","label":"Second headline line","default":"good form."},
+    {"type":"textarea","id":"copy","label":"Copy","default":"A considered listening object for the spaces we live and work in."},
+    {"type":"text","id":"cta","label":"Button label","default":"Explore the collection"},
+    {"type":"product","id":"product","label":"Featured product"},
+    {"type":"url","id":"link","label":"Button destination"},
+    {"type":"image_picker","id":"image","label":"Desktop image"},
+    {"type":"image_picker","id":"mobile_image","label":"Mobile image"},
+    {"type":"text","id":"alt","label":"Alternative text","default":"FORMANT concept product photograph"},
+    {"type":"select","id":"fallback","label":"Built-in image","options":[{"value":"campaign-field.webp","label":"Field"},{"value":"campaign-grid.webp","label":"Grid"},{"value":"campaign-drift.webp","label":"Drift"}],"default":"campaign-field.webp"}
+  ]}],
+  "presets":[{"name":"Campaign","blocks":[{"type":"chapter"}]}]
+}
+{% endschema %}

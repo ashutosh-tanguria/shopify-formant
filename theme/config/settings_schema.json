@@ -1,0 +1,71 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "FORMANT",
+    "theme_version": "3.0.0",
+    "theme_author": "FORMANT concept",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Visual system",
+    "settings": [
+      {
+        "type": "color",
+        "id": "accent",
+        "label": "Accent",
+        "default": "#C34819"
+      },
+      {
+        "type": "color",
+        "id": "paper",
+        "label": "Paper",
+        "default": "#F5F3EE"
+      },
+      {
+        "type": "color",
+        "id": "ink",
+        "label": "Text",
+        "default": "#171715"
+      },
+      {
+        "type": "select",
+        "id": "motion",
+        "label": "Motion",
+        "default": "auto",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Use visitor preference"
+          },
+          {
+            "value": "off",
+            "label": "Off"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "type_mode",
+        "label": "Typography",
+        "default": "local",
+        "options": [
+          {
+            "value": "local",
+            "label": "Instrument Sans"
+          },
+          {
+            "value": "merchant",
+            "label": "Shopify font library"
+          }
+        ]
+      },
+      {
+        "type": "font_picker",
+        "id": "body_font",
+        "label": "Shopify font",
+        "default": "assistant_n4"
+      }
+    ]
+  }
+]

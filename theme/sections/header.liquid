@@ -1,0 +1,38 @@
+{% if section.settings.announcement != blank %}
+  <div class="native-announce" data-announcement="{{ section.id }}">
+    {% if section.settings.announcement_url %}<a href="{{ section.settings.announcement_url }}">{{ section.settings.announcement | escape }}</a>{% else %}{{ section.settings.announcement | escape }}{% endif %}
+    {% if section.settings.dismissible %}<button type="button" data-dismiss-announcement aria-label="{{ 'formant.close' | t }}">×</button>{% endif %}
+  </div>
+{% endif %}
+<header class="top shop-nav-wrap">
+  <div class="top-inner">
+    <a class="logo" href="{{ routes.root_url }}">
+      {% if section.settings.logo %}{{ section.settings.logo | image_url: width: 300 | image_tag: width: 150, alt: shop.name }}{% else %}<img src="{{ 'mark.svg' | asset_url }}" alt="" width="24" height="24">{{ section.settings.wordmark | escape }}{% endif %}
+    </a>
+    <nav id="nav" aria-label="Primary">
+      <details data-native-menu><summary class="native-shop-summary">Shop</summary><div class="native-mega">{% render 'menu', menu: section.settings.menu, photo: section.settings.menu_image, campaign_link: section.settings.campaign_link %}</div></details>
+      {% for link in section.settings.editorial_menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}
+    </nav>
+    <div class="tools">
+      <details class="mobile-nav" data-native-menu><summary>Menu</summary><div>{% render 'menu', menu: section.settings.menu, editorial: section.settings.editorial_menu, mobile: true %}</div></details>
+      <a href="{{ routes.search_url }}" data-open-native-search>{{ 'formant.search' | t }}</a>
+      {% if shop.customer_accounts_enabled %}<a class="account-link" href="{{ routes.account_url }}">Account</a>{% endif %}
+      {% if section.settings.wishlist_url %}<a class="native-wish-link" href="{{ section.settings.wishlist_url }}">{{ 'formant.saved' | t }}</a>{% endif %}
+      <a href="{{ routes.cart_url }}" data-open-native-bag class="shop-bag">{{ 'formant.bag' | t }} <span data-live-count>{{ cart.item_count }}</span></a>
+    </div>
+  </div>
+</header>
+{% schema %}
+{"name":"Header","settings":[
+  {"type":"text","id":"wordmark","label":"Wordmark","default":"FORMANT"},
+  {"type":"image_picker","id":"logo","label":"Logo"},
+  {"type":"link_list","id":"menu","label":"Shop menu","default":"main-menu"},
+  {"type":"link_list","id":"editorial_menu","label":"Editorial links"},
+  {"type":"image_picker","id":"menu_image","label":"Menu photograph"},
+  {"type":"url","id":"campaign_link","label":"Menu photograph link"},
+  {"type":"url","id":"wishlist_url","label":"Wishlist page"},
+  {"type":"text","id":"announcement","label":"Announcement"},
+  {"type":"url","id":"announcement_url","label":"Announcement link"},
+  {"type":"checkbox","id":"dismissible","label":"Allow announcement dismissal","default":true}
+]}
+{% endschema %}

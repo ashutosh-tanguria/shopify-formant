@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="FORMANT — considered technology for modern living. A fictional hardware design concept.">
+  <meta property="og:title" content="FORMANT — Objects in frequency">
+  <meta property="og:description" content="Six objects for the desk, the room and the hours between.">
+  <meta property="og:image" content="/assets/campaign-field.webp">
+  <title>FORMANT — Objects in frequency</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/instrument.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/assets/v3.css">
+  <script defer src="/assets/gsap.min.js"></script>
+  <script defer src="/assets/ScrollTrigger.min.js"></script>
+  <script defer src="/assets/Flip.min.js"></script>
+  <script defer src="/assets/motion.js"></script>
+  <script defer src="/assets/campaign.js"></script>
+  <script defer src="/content.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="logo" href="/" aria-label="FORMANT home"><img src="/assets/mark.svg" alt="" width="24" height="24">FORMANT</a>
+      <nav aria-label="Primary" id="nav">
+        <button type="button" data-open="shop" aria-haspopup="dialog">Shop</button>
+        <a href="/configure">Studio</a><a href="/journal">Journal</a><a href="/about">About</a>
+      </nav>
+      <div class="tools">
+        <button type="button" data-open="search" aria-label="Search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+        <a class="header-wish" href="/wishlist" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21 3.9 12.5C-2 5.5 7.3 1 12 7c4.7-6 14-1.5 8.1 5.5Z"/></svg></a>
+        <button type="button" data-open="bag" aria-label="Open bag" aria-haspopup="dialog">Bag <span id="count">0</span></button>
+        <button class="menu" type="button" data-open="menu" aria-label="Menu" aria-haspopup="dialog">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="footer" id="footer"></footer>
+  <dialog id="drawer" class="drawer" aria-labelledby="drawer-title"><div class="drawer-head"><strong id="drawer-title">Bag</strong><button type="button" data-close aria-label="Close dialog" autofocus>×</button></div><div id="drawer-body"></div><p id="drawer-status" role="status"></p></dialog>
+  <dialog id="lightbox" aria-labelledby="lightbox-title"><div class="drawer-head"><strong id="lightbox-title">Product gallery</strong><button type="button" data-gallery-close aria-label="Close gallery" autofocus>×</button></div><img id="lightbox-image" alt=""><div class="lightbox-controls"><button type="button" data-gallery-step="-1">Previous image</button><button type="button" data-gallery-step="1">Next image</button></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>Enable JavaScript to explore the fictional FORMANT catalog.</noscript>
+</body>
+</html>

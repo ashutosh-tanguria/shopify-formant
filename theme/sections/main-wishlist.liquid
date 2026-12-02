@@ -1,0 +1,7 @@
+<section class="pagehead"><h1>{{ page.title | escape }}</h1>{{ page.content }}</section>
+<section class="section" data-wishlist-page data-empty="{{ 'formant.empty_wishlist' | t | escape }}">
+  <p role="status" data-wishlist-status>{{ 'formant.empty_wishlist' | t }}</p>
+  <div class="shelf" data-wishlist-items></div>
+  <a class="btn outline" href="{{ routes.all_products_collection_url }}">{{ 'formant.shop_all' | t }}</a>
+</section>
+{% schema %}{"name":"Wishlist","settings":[]}{% endschema %}

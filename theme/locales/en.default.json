@@ -1,0 +1,23 @@
+{
+  "formant": {
+    "play_campaign": "Play",
+    "pause_campaign": "Pause",
+    "alternate_angle": "Alternate view",
+    "skip": "Skip to content",
+    "search": "Search",
+    "saved": "Saved objects",
+    "save": "Save object",
+    "shop_all": "Shop all objects",
+    "empty_wishlist": "You have no saved objects on this device.",
+    "empty_blog": "The journal has no published articles yet.",
+    "empty_cart": "Your bag is empty.",
+    "bag": "Bag",
+    "checkout": "Checkout",
+    "close": "Close",
+    "add": "Add to bag",
+    "sold_out": "Sold out",
+    "available": "Available",
+    "subtotal": "Subtotal",
+    "cart_failed": "The bag could not be updated. Please try again."
+  }
+}

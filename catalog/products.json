@@ -1,0 +1,162 @@
+{
+  "brand": "FORMANT",
+  "currency": "INR",
+  "disclaimer": "Fictional concept storefront. All prices, availability and hardware specifications are illustrative, not verified. No orders or payments are accepted.",
+  "products": [
+    {
+      "id": "field-01",
+      "name": "Field / 01",
+      "category": "Audio",
+      "description": "A study in sound and space. One compact, tactile desktop speaker with a precision dot-matrix face.",
+      "tag": "DESKTOP SPEAKER",
+      "specs": {
+        "Architecture": "Two-driver concept",
+        "Connectivity": "USB-C / Bluetooth (proposed)",
+        "Material": "Aluminium enclosure (proposed)",
+        "Dimensions": "180 × 210 × 120 mm (placeholder)",
+        "Weight": "1.6 kg (placeholder)",
+        "Power": "30 W (placeholder)",
+        "Warranty": "Not offered — concept"
+      },
+      "variants": [
+        {
+          "id": "ink",
+          "name": "Carbon",
+          "hex": "#27292b",
+          "price": 16990,
+          "stock": 12,
+          "image": "speaker-ink"
+        },
+        {
+          "id": "chalk",
+          "name": "Mineral",
+          "hex": "#d8d8cf",
+          "price": 16990,
+          "stock": 8,
+          "image": "speaker-chalk"
+        },
+        {
+          "id": "signal",
+          "name": "Signal",
+          "hex": "#db4a20",
+          "price": 17990,
+          "stock": 0,
+          "image": "speaker-signal"
+        }
+      ]
+    },
+    {
+      "id": "drift-02",
+      "name": "Drift / 02",
+      "category": "Audio",
+      "tag": "WIRELESS EARBUDS",
+      "description": "Pocket-sized geometry. A sculptural listening concept.",
+      "specs": {
+        "Connectivity": "Bluetooth (proposed)",
+        "Battery": "24 hours with case (placeholder)",
+        "Material": "Polymer (proposed)",
+        "Warranty": "Not offered — concept"
+      },
+      "variants": [
+        {
+          "id": "mineral",
+          "name": "Mineral",
+          "hex": "#d8d8cf",
+          "price": 7490,
+          "stock": 10,
+          "image": "buds"
+        }
+      ]
+    },
+    {
+      "id": "orbit-03",
+      "name": "Orbit / 03",
+      "category": "Wearable",
+      "tag": "SMART RING",
+      "description": "A small object, designed to disappear into everyday life. No health functionality is represented as real.",
+      "specs": {
+        "Material": "Titanium (proposed)",
+        "Battery": "Unverified",
+        "Sensors": "Concept only",
+        "Warranty": "Not offered — concept"
+      },
+      "variants": [
+        {
+          "id": "steel",
+          "name": "Steel",
+          "hex": "#939a9a",
+          "price": 12990,
+          "stock": 7,
+          "image": "ring"
+        }
+      ]
+    },
+    {
+      "id": "grid-04",
+      "name": "Grid / 04",
+      "category": "Input",
+      "tag": "MECHANICAL KEYBOARD",
+      "description": "A restrained arrangement of keys, metal and tactile detail.",
+      "specs": {
+        "Layout": "Compact concept layout",
+        "Switches": "Mechanical (proposed)",
+        "Connectivity": "USB-C (proposed)",
+        "Warranty": "Not offered — concept"
+      },
+      "variants": [
+        {
+          "id": "mono",
+          "name": "Mono",
+          "hex": "#d8d8cf",
+          "price": 9990,
+          "stock": 6,
+          "image": "keyboard"
+        }
+      ]
+    },
+    {
+      "id": "lift-05",
+      "name": "Lift / 05",
+      "category": "Accessories",
+      "tag": "DESK STAND",
+      "description": "A quiet architectural base for Field / 01.",
+      "specs": {
+        "Material": "Metal (proposed)",
+        "Compatibility": "Field / 01 concept",
+        "Warranty": "Not offered — concept"
+      },
+      "variants": [
+        {
+          "id": "carbon",
+          "name": "Carbon",
+          "hex": "#27292b",
+          "price": 2490,
+          "stock": 15,
+          "image": "stand"
+        }
+      ]
+    },
+    {
+      "id": "line-06",
+      "name": "Line / 06",
+      "category": "Accessories",
+      "tag": "USB-C CABLE",
+      "description": "A coiled cable concept with machined connectors.",
+      "specs": {
+        "Length": "1.5 m (placeholder)",
+        "Connector": "USB-C (proposed)",
+        "Warranty": "Not offered — concept"
+      },
+      "variants": [
+        {
+          "id": "carbon",
+          "name": "Carbon",
+          "hex": "#27292b",
+          "price": 990,
+          "stock": 20,
+          "image": "cable"
+        }
+      ]
+    }
+  ]
+}

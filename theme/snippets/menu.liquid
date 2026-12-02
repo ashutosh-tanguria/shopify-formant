@@ -1,0 +1,20 @@
+<div class="mega-grid">
+  <nav class="mega-links" aria-label="Shop navigation">
+    <a href="{{ routes.all_products_collection_url }}">{{ 'formant.shop_all' | t }}</a>
+    {% for link in menu.links %}
+      {% if link.links.size > 0 %}
+        <details><summary>{{ link.title | escape }}</summary><a href="{{ link.url }}">View {{ link.title | escape }}</a>{% for child in link.links %}<a href="{{ child.url }}">{{ child.title | escape }}</a>{% endfor %}</details>
+      {% else %}
+        <a href="{{ link.url }}">{{ link.title | escape }}</a>
+      {% endif %}
+    {% endfor %}
+    {% for link in editorial.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}
+    {% if mobile and shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}">Account</a>{% endif %}
+  </nav>
+  {% unless mobile %}
+    <a class="mega-photo" href="{{ campaign_link | default: routes.all_products_collection_url }}">
+      {% if photo %}{{ photo | image_url: width: 850 | image_tag: loading: 'lazy', widths: '360, 600, 850' }}{% else %}<img src="{{ 'campaign-field.webp' | asset_url }}" width="1536" height="1024" loading="lazy" alt="Field speaker on stone">{% endif %}
+      {{ 'formant.shop_all' | t }}
+    </a>
+  {% endunless %}
+</div>

@@ -1,0 +1,271 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {},
+      "blocks": {
+        "field": {
+          "type": "chapter",
+          "settings": {
+            "control_label": "Field",
+            "alt": "Carbon Field speaker on a limestone plinth"
+          }
+        },
+        "grid": {
+          "type": "chapter",
+          "settings": {
+            "control_label": "Grid",
+            "kicker": "Grid / 04 · Mechanical keyboard",
+            "line_one": "Room to",
+            "line_two": "focus.",
+            "copy": "A compact keyboard that gives the desk back to you.",
+            "fallback": "campaign-grid.webp",
+            "alt": "Grid keyboard on a sunlit worktop"
+          }
+        },
+        "drift": {
+          "type": "chapter",
+          "settings": {
+            "control_label": "Drift",
+            "kicker": "Drift / 02 · Wireless earbuds",
+            "line_one": "Take the",
+            "line_two": "quiet with you.",
+            "copy": "Soft edges and a pocket-sized case for the hours in between.",
+            "fallback": "campaign-drift.webp",
+            "alt": "Drift earbud case on honed stone"
+          }
+        }
+      },
+      "block_order": [
+        "field",
+        "grid",
+        "drift"
+      ]
+    },
+    "featured": {
+      "type": "featured",
+      "settings": {}
+    },
+    "detail": {
+      "type": "field-story",
+      "settings": {},
+      "blocks": {
+        "field": {
+          "type": "chapter",
+          "settings": {
+            "caption": "Field",
+            "category": "Desktop audio",
+            "heading": "Turn the room down.",
+            "copy": "A perforated face holds the light. One orange dial gives your hand a place to land.",
+            "fallback": "study-field.webp",
+            "alt": "Carbon Field speaker on a dark plinth with its orange dial catching the light"
+          }
+        },
+        "drift": {
+          "type": "chapter",
+          "settings": {
+            "caption": "Drift",
+            "category": "Wireless earbuds",
+            "heading": "A small case for getting away.",
+            "copy": "Two rounded buds sit in a shallow case. The seam tells you which way it opens.",
+            "fallback": "study-drift.webp",
+            "alt": "Open Drift case and its two ivory earbuds under a shaft of light"
+          }
+        },
+        "orbit": {
+          "type": "chapter",
+          "settings": {
+            "caption": "Orbit",
+            "category": "Wearable",
+            "heading": "Light follows the curve.",
+            "copy": "A brushed outer band catches light as it turns. The dark inner curve sits against the hand.",
+            "fallback": "study-orbit.webp",
+            "alt": "Brushed steel Orbit ring against a slate ledge"
+          }
+        },
+        "grid": {
+          "type": "chapter",
+          "settings": {
+            "caption": "Grid",
+            "category": "Keyboard",
+            "heading": "Room for the next thought.",
+            "copy": "Ivory keys, a charcoal border and one orange key at the corner. The compact layout leaves space around it.",
+            "fallback": "study-grid.webp",
+            "alt": "Ivory Grid keyboard with an orange corner key on an olive-grey desk"
+          }
+        },
+        "lift": {
+          "type": "chapter",
+          "settings": {
+            "caption": "Lift",
+            "category": "Speaker stand",
+            "heading": "Give sound some air.",
+            "copy": "Two graphite plates meet at one metal support. Raise Field off the desk and clear the surface beneath it.",
+            "fallback": "study-lift.webp",
+            "alt": "Lift speaker stand with its graphite plates and centered metal support"
+          }
+        },
+        "line": {
+          "type": "chapter",
+          "settings": {
+            "caption": "Line",
+            "category": "Braided USB-C lead",
+            "heading": "Follow the line.",
+            "copy": "A braided lead with a USB-C plug at either end. Coil it when the desk is done for the day.",
+            "fallback": "study-line.webp",
+            "alt": "Dark braided Line cable with two USB-C plugs on brown stone"
+          }
+        }
+      },
+      "block_order": [
+        "field",
+        "drift",
+        "orbit",
+        "grid",
+        "lift",
+        "line"
+      ]
+    },
+    "drift": {
+      "type": "story",
+      "settings": {
+        "fallback": "studio.webp",
+        "reverse": true,
+        "kicker": "FORMANT Studio",
+        "heading": "Put it together.",
+        "copy": "Choose the objects and finishes that fit your space.",
+        "cta": "Explore the collection"
+      }
+    },
+    "finishes": {
+      "type": "finishes",
+      "settings": {},
+      "blocks": {
+        "carbon": {
+          "type": "finish",
+          "settings": {
+            "fallback": "speaker-ink.webp",
+            "title": "Carbon",
+            "swatch": "#27292B"
+          }
+        },
+        "mineral": {
+          "type": "finish",
+          "settings": {
+            "fallback": "speaker-chalk.webp",
+            "title": "Mineral",
+            "swatch": "#D8D8CF"
+          }
+        },
+        "signal": {
+          "type": "finish",
+          "settings": {
+            "fallback": "speaker-signal.webp",
+            "title": "Signal",
+            "swatch": "#DB4A20"
+          }
+        }
+      },
+      "block_order": [
+        "carbon",
+        "mineral",
+        "signal"
+      ]
+    },
+    "manifest": {
+      "type": "manifest",
+      "settings": {}
+    },
+    "environments": {
+      "type": "editorial-grid",
+      "settings": {
+        "heading": "Give each object a place.",
+        "kicker": "Shop by environment"
+      },
+      "blocks": {
+        "listen": {
+          "type": "tile",
+          "settings": {
+            "title": "The Listening System",
+            "fallback": "campaign-field.webp",
+            "alt": "Field speaker on limestone"
+          }
+        },
+        "focus": {
+          "type": "tile",
+          "settings": {
+            "title": "The Focus System",
+            "fallback": "studio.webp",
+            "alt": "Grid keyboard in morning light"
+          }
+        },
+        "carry": {
+          "type": "tile",
+          "settings": {
+            "title": "The Everyday Carry",
+            "fallback": "campaign-drift.webp",
+            "alt": "Drift earbuds in their open case"
+          }
+        }
+      },
+      "block_order": [
+        "listen",
+        "focus",
+        "carry"
+      ]
+    },
+    "materials": {
+      "type": "editorial-grid",
+      "settings": {
+        "heading": "A closer look.",
+        "kicker": "Materials and design"
+      },
+      "blocks": {
+        "field": {
+          "type": "tile",
+          "settings": {
+            "title": "Perforated face",
+            "fallback": "field-material.webp",
+            "alt": "Close-up of the Field speaker grille"
+          }
+        },
+        "orbit": {
+          "type": "tile",
+          "settings": {
+            "title": "Brushed surface",
+            "fallback": "orbit-detail.webp",
+            "alt": "Close-up of the Orbit ring"
+          }
+        },
+        "grid": {
+          "type": "tile",
+          "settings": {
+            "title": "Key and chassis",
+            "fallback": "grid-detail.webp",
+            "alt": "Close-up of Grid keycaps"
+          }
+        }
+      },
+      "block_order": [
+        "field",
+        "orbit",
+        "grid"
+      ]
+    },
+    "journal": {
+      "type": "journal-preview",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "manifest",
+    "featured",
+    "detail",
+    "finishes",
+    "environments",
+    "drift",
+    "materials",
+    "journal"
+  ]
+}

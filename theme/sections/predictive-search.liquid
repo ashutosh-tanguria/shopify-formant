@@ -1,0 +1,17 @@
+{% if predictive_search.performed %}
+  <div data-predictive-results>
+    {% for product in predictive_search.resources.products %}
+      <a class="search-result" href="{{ product.url }}">{% if product.featured_image %}{{ product.featured_image | image_url: width: 120 | image_tag: loading: 'lazy' }}{% endif %}<span>{{ product.title | escape }}<br><small>{{ product.price | money }}</small></span></a>
+    {% endfor %}
+    {% for collection in predictive_search.resources.collections %}<a class="search-result" href="{{ collection.url }}">{{ collection.title | escape }}</a>{% endfor %}
+    {% for article in predictive_search.resources.articles %}<a class="search-result" href="{{ article.url }}">{{ article.title | escape }}</a>{% endfor %}
+    {% if predictive_search.resources.products.size == 0 and predictive_search.resources.collections.size == 0 and predictive_search.resources.articles.size == 0 %}<p>No suggestions. Try a different search.</p>{% endif %}
+  </div>
+{% else %}
+  <dialog class="drawer native-search" data-native-search aria-labelledby="formant-native-search" data-section-id="{{ section.id }}">
+    <div class="drawer-head"><strong id="formant-native-search">{{ 'formant.search' | t }}</strong><button type="button" data-native-close aria-label="{{ 'formant.close' | t }}">×</button></div>
+    <form method="get" action="{{ routes.search_url }}"><label>{{ 'formant.search' | t }}<input class="field" type="search" name="q" maxlength="120" autocomplete="off" required></label><button class="btn" type="submit">{{ 'formant.search' | t }}</button></form>
+    <div data-live-search aria-live="polite"></div>
+  </dialog>
+{% endif %}
+{% schema %}{"name":"Predictive search","settings":[]}{% endschema %}

@@ -1,0 +1,17 @@
+<section class="pagehead"><h1>Find an object.</h1>
+  <form action="{{ routes.search_url }}" method="get" class="form"><label for="full-search">{{ 'formant.search' | t }}</label><input id="full-search" name="q" value="{{ search.terms | escape }}" type="search" maxlength="120" required><button class="btn" type="submit">{{ 'formant.search' | t }}</button></form>
+</section>
+{% if search.performed %}
+  <section class="section">
+    {% paginate search.results by 24 %}
+      <p>{{ search.results_count }} results</p>
+      <div class="shelf">
+        {% for item in search.results %}
+          {% if item.object_type == 'product' %}{% render 'card', product: item %}{% else %}<article><h2><a href="{{ item.url }}">{{ item.title | escape }}</a></h2></article>{% endif %}
+        {% else %}<p>Nothing matched. Try a product name or a broader term.</p>{% endfor %}
+      </div>
+      {{ paginate | default_pagination }}
+    {% endpaginate %}
+  </section>
+{% endif %}
+{% schema %}{"name":"Search","settings":[]}{% endschema %}

@@ -1,0 +1,68 @@
+{% assign v = product.selected_or_first_available_variant %}
+<div class="wrap" style="padding-block:16px"><small><a href="{{ routes.all_products_collection_url }}">{{ 'formant.shop_all' | t }}</a> / {{ product.title | escape }}</small></div>
+<section class="product-grid" data-product data-available="{{ 'formant.available' | t | escape }}" data-sold-out="{{ 'formant.sold_out' | t | escape }}">
+  <div class="gallery">
+    <div class="gallery-main" data-media>
+      {% assign selected_image = v.featured_image | default: product.featured_image %}
+      {% if selected_image %}
+        {{ selected_image | image_url: width: 1400 | image_tag: widths: '480, 768, 1100, 1400', sizes: '(max-width: 720px) 100vw, 55vw', alt: product.title, fetchpriority: 'high' }}
+        <button type="button" data-native-enlarge>Enlarge image</button>
+      {% endif %}
+    </div>
+    <div class="gallery-tools photo-thumbs">
+      {% for media in product.media %}
+        {% if media.media_type == 'image' %}
+          <button type="button" aria-label="View product image {{ forloop.index }}" data-image="{{ media.preview_image | image_url: width: 1600 }}" data-alt="{{ media.alt | default: product.title | escape }}">{{ media.preview_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}</button>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <dialog data-native-gallery class="native-gallery" aria-label="Product gallery">
+      <div class="drawer-head"><strong>{{ product.title | escape }}</strong><button type="button" data-native-close aria-label="{{ 'formant.close' | t }}" autofocus>×</button></div>
+      {% if selected_image %}{{ selected_image | image_url: width: 1400 | image_tag: loading: 'lazy', alt: product.title }}{% endif %}
+    </dialog>
+  </div>
+  <div class="product-info">
+    {% if product.type != blank %}<span class="eyebrow">{{ product.type | escape }}</span>{% endif %}
+    <h1>{{ product.title | escape }}</h1><div class="description">{{ product.description }}</div>
+    <p class="amount" data-price aria-live="polite">{{ v.price | money }}</p>
+    {% form 'product', product, class: 'shop-product-form', data-native-add-form: '' %}
+      <label for="variant-{{ section.id }}">Finish</label>
+      <select class="field" id="variant-{{ section.id }}" name="id" data-variant-select>
+        {% for variant in product.variants %}
+          {% assign variant_image = variant.featured_image | default: product.featured_image %}
+          <option value="{{ variant.id }}" data-price="{{ variant.price | money | escape }}" data-stock="{{ variant.available }}" data-sku="{{ variant.sku | escape }}" {% if variant_image %}data-image="{{ variant_image | image_url: width: 1400 }}" data-alt="{{ variant_image.alt | default: product.title | escape }}"{% endif %} {% if variant.id == v.id %}selected{% endif %}>{{ variant.title | escape }}{% unless variant.available %} — {{ 'formant.sold_out' | t }}{% endunless %}</option>
+        {% endfor %}
+      </select>
+      <label for="qty-{{ section.id }}">Quantity</label>
+      <input class="field" id="qty-{{ section.id }}" type="number" name="quantity" min="1" value="1">
+      <p data-stock-label role="status">{% if v.available %}{{ 'formant.available' | t }}{% else %}{{ 'formant.sold_out' | t }}{% endif %}</p>
+      <p class="mono" data-native-sku>{{ v.sku | escape }}</p>
+      <button type="submit" name="add" class="btn" data-add {% unless v.available %}disabled{% endunless %}>{{ 'formant.add' | t }}</button>
+      {% if section.settings.accelerated_checkout %}{{ form | payment_button }}{% endif %}
+      <p role="status" data-product-status></p>
+    {% endform %}
+    <button type="button" class="btn outline native-wish" data-wishlist-toggle="{{ product.handle }}" data-title="{{ product.title | escape }}" aria-pressed="false" aria-label="{{ 'formant.save' | t }} {{ product.title | escape }}">♡</button>
+    <div class="accordion">
+      {% if product.metafields.custom.specifications.value != blank %}
+        <details open><summary>Technical details</summary><table class="spec-table"><tbody>{% for pair in product.metafields.custom.specifications.value %}<tr><th scope="row">{{ pair[0] | escape }}</th><td>{{ pair[1] | escape }}</td></tr>{% endfor %}</tbody></table></details>
+      {% endif %}
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when '@app' %}{% render block %}
+          {% when 'detail' %}<details {{ block.shopify_attributes }}><summary>{{ block.settings.title | escape }}</summary>{{ block.settings.copy }}</details>
+        {% endcase %}
+      {% endfor %}
+    </div>
+  </div>
+  <div class="buybar" data-native-buybar hidden><div><strong>{{ product.title | escape }}</strong><br><span data-bar-price>{{ v.price | money }}</span></div><button type="button" class="btn" data-add data-native-buybar-add {% unless v.available %}disabled{% endunless %}>{{ 'formant.add' | t }}</button></div>
+</section>
+{% if product.metafields.custom.design_story.value != blank %}
+  <section class="product-story{% if product.metafields.custom.design_photo == blank %} no-photo{% endif %}">
+    {% if product.metafields.custom.design_photo.value %}{{ product.metafields.custom.design_photo.value | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '480, 768, 1100, 1400', sizes: '(max-width: 720px) 100vw, 55vw' }}{% endif %}
+    <div data-motion-reveal><span class="eyebrow">{{ product.title | escape }}</span><h2>{{ product.metafields.custom.design_heading.value | default: 'Design and materials' | escape }}</h2>{{ product.metafields.custom.design_story | metafield_tag }}</div>
+  </section>
+{% endif %}
+<script type="application/ld+json">{{ product | structured_data }}</script>
+{% schema %}
+{"name":"Product details","settings":[{"type":"checkbox","id":"accelerated_checkout","label":"Show accelerated checkout","default":false}],"blocks":[{"type":"@app"},{"type":"detail","name":"Information","settings":[{"type":"text","id":"title","label":"Heading","default":"Shipping and returns"},{"type":"richtext","id":"copy","label":"Content"}]}]}
+{% endschema %}
